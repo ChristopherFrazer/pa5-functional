@@ -6,7 +6,7 @@ import Text.Printf (printf)
 
 
 newtype Probability a 
-  = Probability { getProbabilities :: [(a,Double)] }
+  = Probability {getProbabilities :: [(a,Double)]}
     deriving Show
 
 --Part 1
@@ -15,7 +15,7 @@ instance Functor Probability where
     Probability [(f x, p) | (x, p) <- xs]
 
 instance Applicative Probability where
-  pure x = Probability [(x, 1.0)]
+  pure x = Probability [(x, 1)]
 
   (Probability fs) <*> (Probability xs) =
     Probability
@@ -69,11 +69,11 @@ rollingStones :: A.Array Int (Probability Int)
 rollingStones = arr
   where
     arr = A.array (0, 50) [(n, compute n) | n <- [0..50]]
-    compute 0 = Probability [(0, 1.0)]
+    compute 0 = Probability [(0, 1)]
     compute n = normalize $ Probability $ concatMap (rollFor n) [1..6]
     rollFor n d
-      |d >= n = [(1, 1.0 / 6.0)]
-      |otherwise = [(k + 1, p / 6.0) | (k, p) <- getProbabilities (arr A.! (n - d))]
+      |d >= n = [(1, 1/6)]
+      |otherwise = [(k + 1, p/6) | (k, p) <- getProbabilities (arr A.! (n - d))]
 
 --Probability that the first player wins an n-stone game
 firstPlayerWins :: Int -> Double
